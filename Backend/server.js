@@ -1,73 +1,71 @@
 import dotenv from "dotenv";
-import express from "express"
+import express from "express";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import cors from 'cors';
 
-dotenv.config(
-    {
-        path: './env'
-    }
-)
+dotenv.config({
+    path: './.env'
+});
 
-const app = express()
-const PORT = 3000 | process.env.PORT
+const app = express();
+const PORT = process.env.PORT || 3000;
 
-app.use(express.json())
+app.use(express.json());
+app.use(cors());
 
-const genAi = new GoogleGenerativeAI(process.env.GEMENI_AI)
+// Aapke saare phones ki keys ka array
+const apiKeys = [
+    process.env.GEMINI_AI_1,
+    process.env.GEMINI_AI_2,
+    process.env.GEMINI_AI_3
+];
 
-app.post('/chat', async (req,res) =>{
+app.post('/chat', async (req, res) => {
     try {
-        const {userMessage} = req.body;
-
-        const systemPrompt = 
-            `You are an experienced AI assistant.
-
-Rules:
-- Reply in simple, clear English.
-- Keep answers structured with headings and bullet points when needed.
-- Be concise and avoid long paragraphs unless asked.
-- Use Markdown for any code (always).
-- Explain like a practical senior developer/teacher.
-- Do not add unnecessary details.
-
-Tone:
-- Professional but easy to understand.
-
-If user asks for detail, then explain more.`
+        const { message } = req.body;
         
-
-            const prompt = `${systemPrompt} User Message: ${userMessage}`;  
-
-        if(!userMessage){
-            res.status(400).json({
+        if (!message) {
+            return res.status(400).json({
                 message: 'prompt is required'
-            })
+            });
         }
 
-        const model = genAi.getGenerativeModel({ model: 'gemini-2.5-flash' });
+     
+        for (const activekeys of apiKeys) {
+           
+            if (!activekeys) continue; 
 
+            try {
+                
+                const genAi = new GoogleGenerativeAI(activekeys);
+                const model = genAi.getGenerativeModel({ model: 'gemini-2.5-flash' });
+                
+                const result = await model.generateContent(message);
 
-        const result = await model.generateContent(prompt);
-
-        if(result){
-            res.status(200).json({
-                response: result.response.text(),
-                message: 'Response is succeesful created'
-            })
-        }else{
-            res.status(500).json({
-                message: 'Error during generate response'
-            })
+                if (result && result.response) {
+                    // FIXED & SAFE: Jab response mil jaye, return karke loop se bahar nikal jao
+                    return res.status(200).json({
+                        response: result.response.text()
+                    });
+                }
+            } catch (error) {
+                // FIXED: Yahan se response nahi bhejna! 
+                // Bas console par error dikhao taake loop agli key par chal paray
+                console.warn(`Key failed or exhausted. Trying next key...`);
+            }
         }
 
+        // Agar saari loop chal gayi aur koi bhi key kamyab nahi hui (Worst Case)
+        return res.status(429).json({ 
+            error: 'All API keys are exhausted or failed. Please try again later.' 
+        });
 
     } catch (error) {
-         console.error('Error generating content:', error);
-        res.status(500).json({ error: 'Failed to generate content' });
+        console.error('Global Server Error:', error);
+        return res.status(500).json({ error: 'Internal Server Error' });
     }
-})
+});
 
-app.listen(PORT, () =>{
-    console.log("server is ruuning on 3000 PORT")
-})
-
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
