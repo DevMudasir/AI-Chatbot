@@ -9,27 +9,27 @@ html {
 }
 @font-face {
     font-family: 'dmsansr';
-    src: url(./DMSans_18pt-Regular.ttf);
+    src: url(./fonts/DMSans_18pt-Regular.ttf);
 }
 
 @font-face {
     font-family: 'dmsansb';
-    src: url('./DMSans_36pt-ExtraBold.ttf');
+    src: url('./fonts/DMSans_36pt-ExtraBold.ttf');
 }
 
 @font-face {
     font-family: 'poppinsl';
-    src: url('./Poppins/Poppins-Light.otf');
+    src: url('./fonts/Poppins-Light.otf');
 }
 
 @font-face {
     font-family: 'poppins';
-    src: url(./Poppins/Poppins-Regular.otf);
+    src: url(./fonts/Poppins-Regular.otf);
 }
 
 @font-face {
     font-family: 'googlesans';
-    src: url(./googlesans.ttf);
+    src: url(./fonts/GoogleSans.ttf);
 }
 
 .wrapper{
