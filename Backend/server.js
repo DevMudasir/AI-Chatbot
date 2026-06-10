@@ -20,6 +20,8 @@ const apiKeys = [
     process.env.GEMINI_AI_3
 ];
 
+console.log('Loaded Gemini API keys:', apiKeys.map((key, index) => ({ index: index + 1, loaded: !!key })));
+
 app.post('/chat', async (req, res) => {
     try {
         const { message } = req.body;
@@ -51,7 +53,7 @@ app.post('/chat', async (req, res) => {
             } catch (error) {
                 // FIXED: Yahan se response nahi bhejna! 
                 // Bas console par error dikhao taake loop agli key par chal paray
-                console.warn(`Key failed or exhausted. Trying next key...`);
+                console.warn(`Key failed or exhausted. Trying next key...`, error?.message || error);
             }
         }
 
