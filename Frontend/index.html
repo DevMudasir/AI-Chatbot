@@ -4,73 +4,24 @@
    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Magnus Ai</title>
-        <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-
+    <link rel="stylesheet" href="style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 <body>
     <div class="wrapper">
-     
         <div id="navbar">
             <div class="logo">
                 <a href="index.html">
-                <svg width="45" height="45" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M26.4834 0C41.1099 0 52.9675 11.857 52.9678 26.4834C52.9678 41.11 41.11 52.9678 26.4834 52.9678C11.857 52.9675 0 41.1099 0 26.4834C0.00026285 11.8571 11.8571 0.000262866 26.4834 0ZM26.3115 7.22266C17.4787 7.22285 10.3184 14.3839 10.3184 23.2168C10.3185 27.3506 11.8877 31.1174 14.4619 33.9561C15.9222 37.9859 19.7304 41.1014 24.6191 41.1016H28.3486C33.4962 41.1014 37.4458 37.6473 38.7178 33.3086C40.9598 30.5559 42.3056 27.0438 42.3057 23.2168C42.3057 14.3838 35.1445 7.22266 26.3115 7.22266ZM17.1396 21.6875C21.2926 14.4945 31.6751 14.4946 35.8281 21.6875L37.6924 24.917C39.2715 27.6521 39.4981 30.6467 38.7178 33.3086C35.7851 36.9092 31.3173 39.21 26.3115 39.21C21.6127 39.2099 17.388 37.1826 14.4619 33.9561C13.4412 31.1394 13.5669 27.8762 15.2754 24.917L17.1396 21.6875Z" fill="white"/>
                 </svg>
                 <h2>MAGNUS</h2>
                 </a>
             </div>
-            <div class="sign-btns">
-                <button class="login">Login</button>
-                <button class="signup">Sign up</button>
-            </div>
         </div>
         <div class="container">
-          <div class="signup-form signup">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18.36 19.78L12 13.41L5.63997 19.78L4.21997 18.36L10.59 12L4.21997 5.63997L5.63997 4.21997L12 10.59L18.36 4.22997L19.77 5.63997L13.41 12L19.77 18.36L18.36 19.78Z" fill="#BEBCBC"/>
-              </svg>  
-              <form action="submit">
-                <h5>Sign up</h5>
-                <div class="inputs">
-                  <label for="name">Name</label>
-                <input type="text" placeholder="Enter your name" required>
-                </div>
-                <div class="inputs">
-                  <label for="name">Email</label>
-                <input type="text" placeholder="Enter your email" required>
-                </div>
-                <div class="inputs" >
-                  <label for="name">Password</label>
-                <input type="text" placeholder="Enter your password" required>
-                </div>
-                <button>Signup</button>
-              </form>
-              
-              
-            </div>
-            <div class="signup-form login">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18.36 19.78L12 13.41L5.63997 19.78L4.21997 18.36L10.59 12L4.21997 5.63997L5.63997 4.21997L12 10.59L18.36 4.22997L19.77 5.63997L13.41 12L19.77 18.36L18.36 19.78Z" fill="#BEBCBC"/>
-              </svg>  
-              <form action="submit">
-                <h5 style="margin: 21px 0px 14px 0px">Please log in</h5>
-                <div class="inputs">
-                  <label for="name">Email</label>
-                <input type="text" placeholder="Enter your email" required>
-                </div>
-                <div class="inputs" >
-                  <label for="name">Password</label>
-                <input type="text" placeholder="Enter your password" required>
-                </div>
-                <button>Login</button>
-              </form>
-            
-            </div>
-
             <div class="content">
                 <div class="heading">
                     <h1>Explore Knowledge With Ai Chat</h1>
@@ -84,14 +35,14 @@
                  </button>
                  </a>
                 </div>
-                <div class="prompts-sec">
+         <div class="prompts-sec">
                     <h4>Popular Prompts</h4>
-                    <div class="swiper mySwiper">
-    <div class="swiper-wrapper">
-      <div class="swiper-slide" style="background-color: #3ECA80;">
-        <div class="box-text">
-            <p>Explain me Which is better chatgpt or gemeni</p>
-        </div>
+          <div class="swiper mySwiper">
+           <div class="swiper-wrapper">
+           <div class="swiper-slide" style="background-color: #3ECA80;">
+              <div class="box-text">
+                  <p>Explain me Which is better chatgpt or gemeni</p>
+             </div>
         <button class="prompt-btn" data-prompt="Explain me Which is better chatgpt or gemeni">use this prompt</button>
       </div>
       <div class="swiper-slide" style="background-color: #F0B2D4;">
@@ -114,110 +65,148 @@
       </div>
       
     </div>
-
-    
-
      </div>
-      </div>
+              </div>
 
       <div class="about">
         <h4>About us</h4>
 
   <div class="animation-container">
     <h1 class="reveal-text">
-<span class="word">"MAGNUS</span> <span class="word">is</span> <span class="word">a</span> <span class="word">simple</span> <span class="word">and</span> <span class="word">fast</span> <span class="word">AI</span> <span class="word">chatting</span> <span class="word">service</span> <span class="word">built</span> <span class="word">to</span> <span class="word">give</span> <span class="word">you</span> <span class="word">straight</span> <span class="word">answers.</span> <span class="word">Whether</span> <span class="word">you</span> <span class="word">want</span> <span class="word">to</span> <span class="word">understand</span> <span class="word">something</span> <span class="word">complex,</span> <span class="word">write</span> <span class="word">code,</span> <span class="word">or</span> <span class="word">just</span> <span class="word">brainstorm</span> <span class="word">new</span> <span class="word">ideas</span> <span class="word">it</span> <span class="word">guides</span> <span class="word">you</span> <span class="word">instantly</span> <span class="word">without</span> <span class="word">any</span> <span class="word">clutter</span> <span class="word">or</span> <span class="word">distractions." </span>    </h1>
+<span class="word">MAGNUS</span> <span class="word">is</span> <span class="word">a</span> <span class="word">simple</span> <span class="word">and</span> <span class="word">fast</span> <span class="word">AI</span> <span class="word">chatting</span> <span class="word">service</span> <span class="word">built</span> <span class="word">to</span> <span class="word">give</span> <span class="word">you</span> <span class="word">straight</span> <span class="word">answers.</span> <span class="word">Whether</span> <span class="word">you</span> <span class="word">want</span> <span class="word">to</span> <span class="word">understand</span> <span class="word">something</span> <span class="word">complex,</span> <span class="word">write</span> <span class="word">code,</span> <span class="word">or</span> <span class="word">just</span> <span class="word">brainstorm</span> <span class="word">new</span> <span class="word">ideas</span> <span class="word">it</span> <span class="word">guides</span> <span class="word">you</span> <span class="word">instantly</span> <span class="word">without</span> <span class="word">any</span> <span class="word">clutter</span> <span class="word">or</span> <span class="word">distractions. </span>    </h1>
   </div>
      </div>
-     <div class="footer">
-        <div class="logo">
-                <svg width="45" height="45" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M26.4834 0C41.1099 0 52.9675 11.857 52.9678 26.4834C52.9678 41.11 41.11 52.9678 26.4834 52.9678C11.857 52.9675 0 41.1099 0 26.4834C0.00026285 11.8571 11.8571 0.000262866 26.4834 0ZM26.3115 7.22266C17.4787 7.22285 10.3184 14.3839 10.3184 23.2168C10.3185 27.3506 11.8877 31.1174 14.4619 33.9561C15.9222 37.9859 19.7304 41.1014 24.6191 41.1016H28.3486C33.4962 41.1014 37.4458 37.6473 38.7178 33.3086C40.9598 30.5559 42.3056 27.0438 42.3057 23.2168C42.3057 14.3838 35.1445 7.22266 26.3115 7.22266ZM17.1396 21.6875C21.2926 14.4945 31.6751 14.4946 35.8281 21.6875L37.6924 24.917C39.2715 27.6521 39.4981 30.6467 38.7178 33.3086C35.7851 36.9092 31.3173 39.21 26.3115 39.21C21.6127 39.2099 17.388 37.1826 14.4619 33.9561C13.4412 31.1394 13.5669 27.8762 15.2754 24.917L17.1396 21.6875Z" fill="white"/>
-</svg>
-<h2>MAGNUS</h2>
+
+     <div class="center-review-box">
+  <div class="review-box-icon">🗣️</div>
+  <div class="review-box-text">
+    <h4>Give Us a Review!</h4>
+    <p>please share your valuable feedback with us.</p>
+  </div>
+  <button class="review-box-btn" onclick="toggleFeedbackModal(true)">Write Review</button>
 </div>
-<a href="#navbar">
-<svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M13 20V11.41L17.29 15.71L18.71 14.29L12 7.59L5.29 14.29L6.71 15.71L11 11.41V20H13ZM4 4H20V6H4V4Z" fill="#ffff"/>
-</svg>
-</a>
+
+     <div id="feedbackModal" class="feedback-modal-overlay">
+  <div class="feedback-modal-content">
+    <div class="feedback-header">
+      <h3>Share Your Review</h3>
+      <p>Help Muhammad Mudasir make Magnus AI even better!</p>
+    </div>
+
+    <form id="reviewForm">
+      <div class="form-group">
+        <label for="fbName">Full Name <span style="color: #3ECA80;">*</span></label>
+        <input type="text" id="fbName" placeholder="Enter your name" required>
+      </div>
+
+      <div class="rating-grid">
+        <div class="rating-item">
+          <label>Overall Experience ⭐</label>
+          <input type="number" id="fbOverall" min="1" max="5" value="5" required>
+        </div>
+        <div class="rating-item">
+          <label>UI & Visual Design 🎨</label>
+          <input type="number" id="fbUi" min="1" max="5" value="5" required>
+        </div>
+        <div class="rating-item">
+          <label>Speed & Performance ⚡</label>
+          <input type="number" id="fbSpeed" min="1" max="5" value="5" required>
+        </div>
+      </div>
+
+      <div class="form-group lag-group">
+        <label>Website Laggy Feeling?</label>
+        <div class="radio-wrapper">
+          <label class="radio-label">
+            <input type="radio" name="laggy" value="No" checked>
+            <span>The website working smoothly</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="laggy" value="Yes">
+            <span>The website little bit lag</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="fbMessage">Review Message <span style="color: rgba(255,255,255,0.4); font-size: 11px;">(Optional)</span></label>
+        <textarea id="fbMessage" rows="3" placeholder="What did you like the most? Any suggestions?"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="fb-btn btn-cancel" onclick="toggleFeedbackModal(false)">Cancel</button>
+        <button type="submit" class="fb-btn btn-submit">Submit Review</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<button class="feedback-trigger-btn" onclick="toggleFeedbackModal(true)">🗣️ Feedback</button>
+
+
+     <div class="footer">
+        <div class="logo">            
+        <h2>MAGNUS</h2>
+        </div>
      </div>
 </div>
     </div>
     </div>
 
-
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-    // GSAP ko batana padta hai ke hum ScrollTrigger use kar rahe hain
-    gsap.registerPlugin(ScrollTrigger);
+  const swiper = new Swiper('.mySwiper', {
+    slidesPerView: 3,       // Ek sath 3 boxes dikhane ke liye
+    spaceBetween: 25,       // Boxes ke darmiyan gap
+    loop: true,             // Infinite loop chalta rahega
+    grabCursor: true,       // Mouse se pakad kar drag karne ke liye
+    
+    // CRITICAL CLICKS FIX: Swiper ko bolo clicks block na kare
+    preventClicks: false,
+    preventClicksPropagation: false,
+    simulateTouch: true,
+    
+    autoplay: {
+      delay: 2000,          
+      disableOnInteraction: false, 
+    },
 
-    // === JS Changes for Word-by-Word Sequence ===
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,      
+    },
 
-    // Pehle saare words ke spans ko ek array mein collect kar lenge
-    const words = gsap.utils.toArray('.reveal-text .word');
+    breakpoints: {
+      320: { slidesPerView: 1, spaceBetween: 10 },
+      768: { slidesPerView: 2, spaceBetween: 20 },
+      1024: { slidesPerView: 3, spaceBetween: 25 }
+    }
+  });
+</script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
 
-    // Ek GSAP timeline banayein aur usmein ScrollTrigger attach karein
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".animation-container", /* Jab yeh container screen par aayega */
-        start: "top 90%",                /* Animation tab shuru hogi jab container top se 70% par hoga */
-        end: "bottom 60%",               /* Animation tab khatam hogi jab container bottom se 30% par hoga (timing tweak kiya hai) */
-        scrub: true,                     /* Sabse important! Is se animation mouse scroll ke sath bandh jati hai */
-        // markers: true,                /* Check karne ke liye uncomment karein markers */
-      }
-    });
+  const words = gsap.utils.toArray('.reveal-text .word');
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: ".animation-container", 
+      start: "top 50%",                
+      end: "bottom 53%",               
+      scrub: true,  
+      markers: true                   
+    }
+  });
 
-    // Timeline mein words animate karein
-    tl.to(words, {
-      color: "#ffffff",  /* Final color is bright white */
-      fontWeight: "400", /* Final font-weight is bold */
-      ease: "power2.inOut",
-      stagger: {
-        each: 0.1,       /* Har ek word ke start ke beech 0.1s ka gap sequence ke liye */
-        from: 'start',   /* Pehle word se sequence shuru ho */
-      }
-    });
-
-  </script>
-
-  <script>
-    const swiper = new Swiper('.mySwiper', {
-      slidesPerView: 3,       // Ek sath 3 boxes dikhane ke liye
-      spaceBetween: 25,       // Boxes ke darmiyan gap
-      loop: true,             // Infinite loop chalta rahega
-      grabCursor: true,       // Mouse se pakad kar drag (grab) karne ke liye
-      
-      // Timing / Autoplay Setting
-      autoplay: {
-        delay: 2000,          // Har 2000ms (2 second) baad agla box aayega
-        disableOnInteraction: false, // Drag karne ke baad bhi auto-timing band nahi hogi
-      },
-
-      // Radio Buttons (Pagination) Setting
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,      // Dots par click karne se bhi box change hoga
-      },
-
-      // Responsive Breakpoints (Agar laptop screen hai toh 3, choti screen hai toh kam)
-      breakpoints: {
-        320: {
-          slidesPerView: 1,   // Mobile par 1 box
-          spaceBetween: 10
-        },
-        768: {
-          slidesPerView: 2,   // Tablets par 2 boxes
-          spaceBetween: 20
-        },
-        1024: {
-          slidesPerView: 3,   // Desktop/Laptop par 3 boxes
-          spaceBetween: 25
-        }
-      }
-    });
-  </script>
-
-  
+  tl.to(words, {
+    color: "#ffffff",  
+    fontWeight: "400", 
+    ease: "power2.inOut",
+    stagger: {
+      each: 0.1,       
+      from: 'start',   
+    }
+  });
+</script>
+<script src="script.js"></script>
 </body>
 </html>

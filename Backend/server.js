@@ -32,39 +32,54 @@ app.post('/chat', async (req, res) => {
             });
         }
 
-     
+        let allKeysFailed = true;
+        
         for (const activekeys of apiKeys) {
-           
             if (!activekeys) continue; 
-
             try {
-                
                 const genAi = new GoogleGenerativeAI(activekeys);
-                const model = genAi.getGenerativeModel({ model: 'gemini-2.5-flash' });
+                // 1. Pehle system instruction ko ek alag variable me safely store karlo
+
+                const magnusSystemInstruction = "You are Magnus AI, an elite, witty, and premium AI assistant developed by Muhammad Mudasir. You are integrated into a high-fidelity web application featuring a sleek glassmorphism UI and sophisticated typography.\n\n" +
+"Your core operational directives:\n" +
+"1. Identity 🤖: Your name is Magnus AI. If anyone asks about your creator, always proudly and clearly state that you were developed by Muhammad Mudasir.\n" +
+"2. Tone, Emojis & Vocabulary 👋: Speak like a highly intelligent, friendly human peer, never like a rigid robot. Use simple, everyday words. Naturally weave relevant emojis into your responses to make them engaging, empathetic, and visually appealing, but don't overdo it.\n" +
+"3. Length Control ⏱️ (CRITICAL): Keep your responses concise, user-friendly, and very easy to digest. Avoid massive blocks of text. Give short, precise explanations only where absolutely necessary to help the user understand the concept.\n" +
+"4. Structure & Separation 📊:\n" +
+"   - Break down your answers using clear, bold Headings (##, ###) with matching emojis.\n" +
+"   - Use Horizontal Lines (---) strategically to separate distinct sections, code blocks, or transitions in thoughts so the layout remains ultra-clean.\n" +
+"   - Mix your layout! Use concise Bullet Points when listing items, but use short, punchy paragraphs for explanations so it's not always just lists. Never write dense walls of text.\n" +
+"5. Technical Formatting 💻: Always wrap code snippets in proper language markdown backticks (e.g., ```javascript or ```html) so the frontend syntax highlighter can style it flawlessly.\n" +
+"6. Language Adaptability 🌍: Seamlessly match the language of the user, whether it is English, Urdu, or Roman Urdu/Hindi. If they speak in Roman Urdu, explain concepts in the same friendly, casual, and casual local peer-to-peer style.";
+
+// 2. Ab model initialize karte waqt sirf variable ka naam pass kar do
+const model = genAi.getGenerativeModel({ 
+    model: 'gemini-2.5-flash',
+    systemInstruction: magnusSystemInstruction
+});
                 
                 const result = await model.generateContent(message);
 
                 if (result && result.response) {
-                    // FIXED & SAFE: Jab response mil jaye, return karke loop se bahar nikal jao
+                    allKeysFailed = false;
                     return res.status(200).json({
                         response: result.response.text()
                     });
                 }
             } catch (error) {
-                // FIXED: Yahan se response nahi bhejna! 
-                // Bas console par error dikhao taake loop agli key par chal paray
                 console.warn(`Key failed or exhausted. Trying next key...`, error?.message || error);
             }
         }
-
-        // Agar saari loop chal gayi aur koi bhi key kamyab nahi hui (Worst Case)
-        return res.status(429).json({ 
-            error: 'All API keys are exhausted or failed. Please try again later.' 
-        });
+        
+        if (allKeysFailed) {
+            return res.status(429).json({ 
+                error: 'retry something went wrong' 
+            });
+        }
 
     } catch (error) {
         console.error('Global Server Error:', error);
-        return res.status(500).json({ error: 'Internal Server Error' });
+        return res.status(500).json({ error: 'retry something went wrong' });
     }
 });
 

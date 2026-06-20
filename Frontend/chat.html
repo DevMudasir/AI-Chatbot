@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Magnus AI</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
 </head>
 <body style="overflow: hidden;">
    <div class="chat-wrapper">
@@ -20,66 +23,38 @@
                 <h2>MAGNUS</h2>
                 </a>
             </div>
-            <div class="sign-btns">
-                <button class="login">Login</button>
-                <button class="signup">Sign up</button>
+            <div class="icons">
+            <div class="homeicon">
+              <a href="index.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.133 21C4.955 21 4 20.02 4 18.81V10.008C4 9.343 4.295 8.713 4.8 8.298L10.667 3.48C11.0419 3.16958 11.5133 2.99973 12 2.99973C12.4867 2.99973 12.9581 3.16958 13.333 3.48L19.199 8.298C19.705 8.713 20 9.343 20 10.008V18.81C20 20.02 19.045 21 17.867 21H6.133Z" stroke="#DADADA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.5 21V15.5C9.5 14.9696 9.71071 14.4609 10.0858 14.0858C10.4609 13.7107 10.9696 13.5 11.5 13.5H12.5C13.0304 13.5 13.5391 13.7107 13.9142 14.0858C14.2893 14.4609 14.5 14.9696 14.5 15.5V21" stroke="#DADADA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</a>
+            </div>
+            <div class="newchat">
+            <a href="chat.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.371 4.25H8.25C6.92392 4.25 5.65215 4.77678 4.71447 5.71447C3.77678 6.65215 3.25 7.92392 3.25 9.25V15.75C3.25 17.0761 3.77678 18.3479 4.71447 19.2855C5.65215 20.2232 6.92392 20.75 8.25 20.75H14.75C16.0761 20.75 17.3479 20.2232 18.2855 19.2855C19.2232 18.3479 19.75 17.0761 19.75 15.75V13.629" stroke="#DADADA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12.299 14.75C12.5434 14.7501 12.7854 14.702 13.0112 14.6085C13.237 14.515 13.4422 14.3779 13.615 14.205L20.205 7.61503C20.3781 7.44226 20.5154 7.23706 20.6091 7.01115C20.7028 6.78525 20.7511 6.54309 20.7511 6.29853C20.7511 6.05396 20.7028 5.8118 20.6091 5.5859C20.5154 5.36 20.3781 5.15479 20.205 4.98203L19.018 3.79503C18.8452 3.62193 18.64 3.48459 18.4141 3.39089C18.1882 3.29719 17.9461 3.24896 17.7015 3.24896C17.4569 3.24896 17.2148 3.29719 16.9889 3.39089C16.763 3.48459 16.5578 3.62193 16.385 3.79503L9.795 10.385C9.62215 10.5578 9.48505 10.763 9.39154 10.9888C9.29802 11.2146 9.24993 11.4566 9.25 11.701V14.75H12.299Z" stroke="#DADADA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg></a>
+
+            </div>
             </div>
         </div>
          <div class="name-div">
-        <div class="name-box">
-          <p>Write Your Name</p>
-          <input class="username" type="text" placeholder="Enter your Name">
-          <div><button class="cancelbtn">Cancel</button>
-          <button class="savebtn">Save</button>
-          </div>
-        </div>
-      </div>
+  <div>
+    <h3>Enter Your Name</h3>
+    <input type="text" class="username" placeholder="Enter your Name" />
+    <div class="buttons-wrapper">
+      <button class="cancelbtn">Cancel</button>
+      <button class="savebtn">Save</button>
+    </div>
+  </div>
+</div>
         <div class="container chat-section">
           <div class="chats-div">
           </div>
-            <div class="signup-form signup">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18.36 19.78L12 13.41L5.63997 19.78L4.21997 18.36L10.59 12L4.21997 5.63997L5.63997 4.21997L12 10.59L18.36 4.22997L19.77 5.63997L13.41 12L19.77 18.36L18.36 19.78Z" fill="#BEBCBC"/>
-              </svg>  
-              <form action="submit">
-                <h5>Sign up</h5>
-                <div class="inputs">
-                  <label for="name">Name</label>
-                <input type="text" placeholder="Enter your name" required>
-                </div>
-                <div class="inputs">
-                  <label for="name">Email</label>
-                <input type="text" placeholder="Enter your email" required>
-                </div>
-                <div class="inputs" >
-                  <label for="name">Password</label>
-                <input type="text" placeholder="Enter your password" required>
-                </div>
-                <button>Signup</button>
-              </form>
-              
-              
-            </div>
-            <div class="signup-form login">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18.36 19.78L12 13.41L5.63997 19.78L4.21997 18.36L10.59 12L4.21997 5.63997L5.63997 4.21997L12 10.59L18.36 4.22997L19.77 5.63997L13.41 12L19.77 18.36L18.36 19.78Z" fill="#BEBCBC"/>
-              </svg>  
-              <form action="submit">
-                <h5 style="margin: 21px 0px 14px 0px">Please log in</h5>
-                <div class="inputs">
-                  <label for="name">Email</label>
-                <input type="text" placeholder="Enter your email" required>
-                </div>
-                <div class="inputs" >
-                  <label for="name">Password</label>
-                <input type="text" placeholder="Enter your password" required>
-                </div>
-                <button>Login</button>
-              </form>
-            
-            </div>
             <div class="chat-hero">
-            <h1 class="welcome-heading">Good to See You Mudasir</h1>
+            <h1 class="welcome-heading">Good to See You just Ask?</h1>
             <div class="chat_input">
             <textarea placeholder="ask anything"></textarea>
             <button>

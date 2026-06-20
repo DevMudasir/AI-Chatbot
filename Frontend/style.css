@@ -7,6 +7,11 @@
 html {
   scroll-behavior: smooth; 
 }
+
+@font-face {
+    font-family: 'inter';
+    src: url(./fonts/Inter_18pt-Bold.ttf);
+}
 @font-face {
     font-family: 'dmsansr';
     src: url(./fonts/DMSans_18pt-Regular.ttf);
@@ -71,132 +76,193 @@ html {
     color: #ffff;
     font-family: 'poppins';
     margin-left: 6px;
-    
 }
-#navbar .sign-btns{
-    width: 200px;
+
+.logo svg{
+    width: 45px;
+    height: 45px;
+}
+
+.icons{
+    width: 100px;
     height: 100%;
+    background-color: transparent;
     display: flex;
     justify-content: space-around;
     align-items: center;
+    margin-right: 13px;
 }
-
-#navbar .sign-btns .login{
-    width: 85px;
-    height: 49px;
-    background-color: #EFD9FD;
-    border-radius: 24px;
-    outline: none;
-    border:none;
-    font-size: 14.6px;
-    font-family: 'dmsansr';
-    cursor: pointer;
-}
-
-
-.sign-btns .signup{
-     width: 85px;
-    height: 49px;
-    background-color: transparent;
-    border-radius: 24px;
-    outline: none;
-    border:1px solid #ffff;
-    color: #fff;
-    font-size: 14.6px;
-    font-family: 'dmsansr';
-    cursor: pointer;
-    transition: all ease-in 0.2s;
-}
-
-.sign-btns .signup:hover{
-    background-color: #EFD9FD;
-    color: #000;
-    border: 1px solid #EFD9FD;
-}
-
-.name-div{
-    width:100%;
+.homeicon{
+    width: 40px;
     height: 100%;
-   background-color: rgba(255, 255, 255, 0.10); 
-  /* 2. Apply the blur effect to the layers underneath */
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px); /* Safari support */
-  
-  /* Optional: Add a subtle border to enhance the layer edge */
-  border: 1px solid rgba(255, 255, 255, 0.25);
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 22222;
+    background-color: transparent; 
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    display: none;
     justify-content: center;
     align-items: center;
+    position: relative;
 }
 
-.name-box{
-    width: 450px;
-    height: 170px;
-    background-color: #424242;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 10px;
-    border-radius: 14px;
-}
 
-.name-box p{
-    font-size: 25px;
-    font-weight: 500;
-    font-family: 'dmsansr';
-    color: #dadada;
-}
-
-.name-box input{
-    width: 80%;
-    height: 45px;
-    margin: 4px;
-    border-radius: 4px;
-    outline: none;
-    border: none;
-    padding: 0px 12px;
-    font-size: 14px;
-    color: #161616;
-    font-family: 'dmsansr';
+.homeicon::before{
+    content: 'home';
+    width: 58px;
+    height: 25px;
     background-color: #e6e6e6;
-}
-
-.name-box div{
-    width: fit-content;
-    height: fit-content;
+    position: absolute;
+    bottom: -13px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-}
-
-.name-box div button{
-    width: 86px;
-    height: 38px;
-    background-color: transparent;
-    outline: none;
-    margin: 9px 18px;
-    border-radius: 6px;
     font-family: 'dmsansr';
+    font-size: 11px;
+    border-radius: 6px;
+    color: #0F0F0F;
+    display: none;
 }
 
-.name-box div button:nth-child(1){
-   background-color: #aaaaaa;
-   border: none;
+.homeicon:hover::before{
+    display: flex;
 }
 
-.name-box div button:nth-child(2){
-   background-color: #51CF8D;
-   border: none;
+.newchat{
+        width: 40px;
+        height: 100%;
+        background-color: transparent; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
 }
 
+.newchat::before{
+    content: 'new chat';
+    width: 58px;
+    height: 25px;
+    background-color: #e6e6e6;
+    position: absolute;
+    bottom: -13px;
+    left: -8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'dmsansr';
+    font-size: 11px;
+    border-radius: 6px;
+    color: #0F0F0F;
+    display: none;
+}
+
+.newchat:hover::before{
+    display: flex;
+}
+
+/* --- PREMIUM GLASSMORPHIC NAME POPUP --- */
+.name-div {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.65); /* Soft dark backdrop layer */
+    backdrop-filter: blur(14px); /* Premium OS fluid blur look */
+    -webkit-backdrop-filter: blur(14px);
+    display: none; /* Display control handled by JS */
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+/* THE POPUP BOX CONTAINER */
+.name-div > div {
+    background: rgba(22, 22, 22, 0.7); /* Deep sleek glass background */
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Minimal soft outline */
+    border-radius: 18px; /* Smooth rounded tracking */
+    width: 90%;
+    max-width: 400px;
+    padding: 28px 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #ffffff;
+}
+
+/* "Enter Your Name" Heading Styling */
+.name-div h3, .name-div .welcome-heading {
+    font-size: 21px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 18px;
+    letter-spacing: -0.3px;
+}
+
+/* PREMIUM LIGHTWEIGHT TEXT INPUT */
+.name-div .username {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #ffffff;
+    font-family: 'dmsansr', sans-serif;
+    font-size: 14.5px;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+    margin-bottom: 24px;
+}
+
+/* Input typing focus state overlay */
+.name-div .username:focus {
+    border-color: #3ECA80; /* Changes to signature green smoothly */
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 12px rgba(62, 202, 128, 0.12);
+}
+
+/* Input placeholder text customization */
+.name-div .username::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* BUTTONS CONTAINER */
+.name-div .buttons-wrapper, 
+.name-div div > div:last-child {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* CORE INTERACTIVE BUTTON BASE */
+.name-div button,
+.name-div .cancelbtn,
+.name-div .savebtn {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* CANCEL BUTTON STYLE */
+.name-div .cancelbtn {
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+}
+.name-div .cancelbtn:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* SAVE BUTTON STYLE (SIGNATURE GREEN HYBRID) */
+.name-div .savebtn {
+    background: #3ECA80;
+    color: #121212;
+    box-shadow: 0 4px 14px rgba(62, 202, 128, 0.15);
+}
+.name-div .savebtn:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(62, 202, 128, 0.3);
+}
 
 .container{
     width: 100%;
@@ -205,7 +271,7 @@ html {
     justify-content: space-between;
     position: relative;
 }
-
+/* 
 .container .signup-form{
     width: 420px;
     height: fit-content;
@@ -223,9 +289,9 @@ html {
     visibility: hidden;
     pointer-events: none;
     transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
-}
+} */
 
-.container .signup-form.active{
+/* .container .signup-form.active{
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -310,7 +376,7 @@ form .inputs{
 .login form button{
     width: 99px;
     margin-top: 11px;
-}
+} */
 
 .container .content{
     width: 100%;
@@ -326,15 +392,15 @@ form .inputs{
     font-family: 'dmsansb';
     color: #ffff;
     text-align: center;
-    margin-top: 40px;
+    margin-top: 6vh;
     font-weight: 500;
 }
 
 .chat-sec{
-    width: 40%;
+    width: 60%;
     max-width: 450px;
     height: 47px;
-    margin-top: 14px;
+    margin-top: 20px;
 }
 
 .chat-sec a{
@@ -343,14 +409,14 @@ form .inputs{
 
 .chat-sec button{
     width: 100%; 
-    height: 100%;
+    height: 47px;
     background-color: #EFD9FD;
     outline: none;
     border: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0px 8px 0px 17px;
+    padding: 0px 8px 0px 20px;
     border-radius: 32px;
     font-family: 'poppins';
     font-size: 15px;
@@ -361,13 +427,14 @@ form .inputs{
      transform: translateY(-2px);
 }
 
+
 .prompts-sec{
     width: 100%;
     height: 420px;
     display: flex;
     flex-direction: column;
     padding: 23px;
-    margin-top: 5px;
+    margin-top: 35px;
 }
 
 .prompts-sec h4{
@@ -380,15 +447,18 @@ form .inputs{
 
 
     .swiper {
-      width: 85%;
+      width: 90%;
       max-width: 1200px;
       height: 450px;
       padding-bottom: 50px; 
+      margin: 0px 15px;
+      align-self: center;
+      border-radius: 24px;
     }
 
 
     .swiper-slide {
-      width: 120px;
+      width: 140px;
       height: 244px;
       display: flex;
       flex-direction: column;
@@ -396,22 +466,19 @@ form .inputs{
       background: #3ECA80;
       color: #fff;
       padding: 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       border-radius: 24px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.3);
       transition: transform 0.3s;
+       display: flex;
+      justify-content: center;
+      align-items: center;
     }
-
-
-
 .box-text{
     width: 100%;
     height: 75%;
 }
 .box-text p{
-    width: 73%;
+    width: 85%;
     font-size: 26px;
     font-weight: bold;
     font-family: 'dmsansr';
@@ -425,7 +492,10 @@ form .inputs{
     border-radius: 32px;
     font-family: 'dmsansr';
     font-weight: 500;
-   
+   /* 🔥 WEIN FIXES HERE 🔥 */
+    position: relative;       /* z-index ko jagane ke liye */
+    z-index: 999 !important;  /* Slide me sab se upar le aao */
+    pointer-events: auto !important; /* Browser ko majboor karo click accept karne par */
 }
 
 .swiper-slide button:hover{
@@ -436,10 +506,11 @@ form .inputs{
 
 .about{
     width: 100%;
-    height:580px;
+    min-height:340px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin: 5px 2px 20px 2px;
 }
 
 .about h4{
@@ -449,8 +520,8 @@ form .inputs{
     font-weight: 600;
     text-align: center;
     
+    
 }
-
     .spacer {
       height: 200px;
       display: flex;
@@ -461,26 +532,29 @@ form .inputs{
     }
 
     .animation-container {
-      width: 80%;
+      width: 90%;
       max-width: 900px;
       margin: 0 auto;
-      padding: 40px 0;
+      padding: 20px 0;
     }
 
     .reveal-text {
-      font-size: 38x;
+      font-size: 34px;
+      width: 100%;
+      min-height: fit-content;
       line-height: 1.4;
       text-transform: uppercase;
       letter-spacing: 1px;
       margin: 0;
-      
+      text-align: justify;
+      font-family: 'fantasy';
     }
     .reveal-text span{
         font-family: 'poppins';
         
     }
     .reveal-text .word {
-      color: rgba(255, 255, 255, 0.2); 
+      color: rgba(255, 255, 255, 0.021); 
       font-weight: 400;
     }
     .footer{
@@ -490,6 +564,9 @@ form .inputs{
         justify-content: space-between;
         align-items: center;
         padding: 0px 23px;
+        position: absolute;
+        left: 0;
+        bottom: 0;
     }
 
     .footer svg:nth-child(2){
@@ -498,6 +575,7 @@ form .inputs{
 
 
     /* Chat.HTML styling */
+
     .chat-wrapper {
     position: relative;
     width: 100%;
@@ -551,7 +629,8 @@ form .inputs{
     /* animation: revealHeading 2s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards; */
     opacity: 1; 
     position: relative;
-    top: -140px;
+    top: -180px;
+    text-align: center;
 }
 
 
@@ -581,20 +660,25 @@ form .inputs{
 .chat_input{
     width: 100%;
     max-width: 600px;
-    min-height: 60px;
-    background-color: #1a1a1a;
-    border: none;
-    outline: none;
-    border-radius: 32px;
+    min-height: 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 6px 9px 5px 16px;
+    padding: 2px 9px 2px 16px;
     box-sizing: border-box;
     z-index: 100;
     gap: 8px;
     position: relative;
-    top: -120px;
+    top: -155px;
+    margin: 0px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    border-radius: 32px;
+    transition: border 0.2s ease;
 }
 
 .chat_input textarea{
@@ -610,8 +694,10 @@ form .inputs{
     resize: none;
     white-space: pre-wrap;
     word-break: break-word;
+    display: flex;
+    align-items: center;
     font-size: 16px;
-    padding: 14px 6px 5px 14px;
+    padding: 14px 6px 2px 10px;
     line-height: 1.4;
     box-sizing: border-box;
     scrollbar-width: none;
@@ -620,9 +706,12 @@ form .inputs{
     margin-top: auto;
     font-family: 'googlesans';
     font-weight: 500;
+    
 }
 .chat_input textarea::placeholder{
     font-size: 16px;
+    /* color: #ffffff8a;
+    font-weight: 500; */
 }
 
 .chat_input textarea::-webkit-scrollbar {
@@ -658,7 +747,7 @@ form .inputs{
     background-color: #ffff;
     color: #000;
     border-radius: 8px;
-    font-family: 'googlesans';
+    font-family: 'dmsansr';
     font-size: 12px;
     display: none;
     justify-content: center;
@@ -698,6 +787,19 @@ form .inputs{
     z-index: 550;
     padding: 24px;
     scrollbar-width: none;
+    border-radius: 28px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    mask-image: 
+        radial-gradient(circle 35px at top left, transparent 0%, black 100%),
+        radial-gradient(circle 35px at top right, transparent 0%, black 100%),
+        radial-gradient(circle 35px at bottom left, transparent 0%, black 100%),
+        radial-gradient(circle 35px at bottom right, transparent 0%, black 100%);
+    -webkit-mask-image: 
+        radial-gradient(circle 35px at top left, transparent 0%, black 100%),
+        radial-gradient(circle 35px at top right, transparent 0%, black 100%),
+        radial-gradient(circle 35px at bottom left, transparent 0%, black 100%),
+        radial-gradient(circle 35px at bottom right, transparent 0%, black 100%);
 }
 
 .user-message{
@@ -705,7 +807,7 @@ form .inputs{
     max-height: 240px;
     min-width: 45px;
     max-width: 330px;
-    padding: 19px 17px 19px 17px;
+    padding: 19px 11px 19px 17px;
     max-height: 180px;
     overflow-y: auto;
     align-self: flex-end;
@@ -754,7 +856,7 @@ form .inputs{
 
 
 .ai-message{
-    max-width: 83%;
+    max-width: 90%;
     padding: 17px;
     margin: 10px;
     height: fit-content;
@@ -789,48 +891,96 @@ form .inputs{
     cursor: pointer;
 }
 
-/* 1. Har paragraph ke beech me vertical gap lane ke liye */
-.ai-text p {
-    margin-bottom: 14px;
-    line-height: 1.8; /* Text ko khula aur readable banane ke liye */
-    color: #dadada;
-    font-family: 'googlesans';
-    letter-spacing: 0.3px;
-    
+/* Main AI response text customization */
+.ai-text {
+    font-family: 'dmsansr', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    animation: smoothFade 0.4s ease-out forwards;
 }
 
-/* 2. Lists (1, 2, 3) ko set karne ke liye taake numbers katay na */
+/* Headings Upgrade */
+.ai-text h2, .ai-text h3 {
+    font-family: 'Plus Jakarta Sans', 'dmsansr', sans-serif;
+    color: #ffffff;
+    font-weight: 500;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    animation: smoothFade 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.ai-text h2 { font-size: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 6px; }
+.ai-text h3 { font-size: 19px; }
+
+/* Ordered & Unordered Lists (Steps 1, 2, 3...) */
 .ai-text ol, .ai-text ul {
-    padding-left: 25px; /* Is padding se numbers cut hone ke bajaye andar tamiz se dikhenge */
-    margin-top: 10px;
+    margin-left: 20px;
     margin-bottom: 16px;
-    color: #dadada;
-    font-family: 'googlesans'
-
+    color: #cbd5e1;
 }
 
-/* 3. Har list point ke beech me thoda sa gap */
 .ai-text li {
-    margin-bottom: 8px;
-    line-height: 1.5;
-    color: #dadada;
-    font-family: 'googlesans'
+    margin: 10px;
 }
 
-/* 4. Headings ko style karne ke liye (Agar AI ### use kare) */
-.ai-text h1, .ai-text h2, .ai-text h3, .ai-text h4 {
-    margin-top: 20px;
-    margin-bottom: 10px;
-    color: #dadada;
-    font-weight: 600;
-    font-family: 'googlesans'
+/* Inline code highlighting (e.g. `server.js`) */
+.ai-text :not(pre) > code {
+    background: rgba(255, 255, 255, 0.1);
+    color: #3ECA80; /* Swiper wala premium green */
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-family: 'dmsansr';
+    font-size: 14px;
+    letter-spacing: 1px;
 }
 
-/* 5. Bold text ko thoda prominent karne ke liye */
-.ai-text strong {
-    color: #dadada; 
-    font-weight: 600;
-    font-family: 'googlesans';
+/* PRE BLOCK: Asli Code Wrapper Box (Glassmorphic) */
+.ai-text pre {
+    background: rgba(30, 30, 30, 0.6) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 16px !important;
+    margin: 18px 0 !important;
+    overflow-x: auto;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    animation: smoothFade 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Code content inside pre */
+.ai-text pre code {
+    font-family: 'Fira Code', 'Consolas', monospace !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    background: transparent !important;
+}
+
+/* --- PREMIUM GLOW HORIZONTAL LINE --- */
+.ai-text hr {
+    border: none;
+    height: 1px;
+    /* Center me premium green glow aur corners par safely transparent blend */
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(62, 202, 128, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+    margin: 22px 0 !important; /* Oopar-neeche perfect spacing taake layout bikhre nahi */
+    opacity: 1 !important;
+}
+
+@keyframes smoothFade {
+    from {
+        opacity: 0;
+        transform: translateY(4px); /* Halka sa niche se upar aane ka premium feel */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-text.generating * {
+    animation: none !important;
+    transition: none !important;
 }
 
 
@@ -842,16 +992,14 @@ form .inputs{
   border: none;
   outline: none;
   position: relative;
-  top: -14px;
+  top: 10px;
   padding: 5px;
-  display: none;
+  display: flex;
 }
-.ai-message:hover .copybtn{
-    display: flex;
-}
+
 .copybtn svg{
-    width: 100%;
-    height: 100%;
+    width: 24px;
+    height: 24px;
     opacity: 0.6;
 }
 
@@ -879,4 +1027,313 @@ form .inputs{
         transform: translate(-50%, 100%);
         opacity: 1;
     }
+}
+
+/* review form */
+
+/* --- UPGRADED CENTRAL PREMIUM REVIEW BOX --- */
+.center-review-box {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    
+    /* Layout Dimensions */
+    width: 85%; /* Extended premium desktop alignment */
+    max-width: 850px;
+    min-height: 340px; /* Fixed robust vertical footprint */
+    
+    /* Perfect Center Alignment Framework */
+    margin: 30px auto 125px auto;
+    display: flex;
+    flex-direction: column; /* Stacked layout for professional corporate style */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 24px;
+    padding: 40px;
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.25);
+    animation: smoothFade 0.6s ease-out forwards;
+    box-sizing: border-box;
+}
+
+/* Luxury Icon Holder */
+.review-box-icon {
+    font-size: 36px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%; /* Circle shape layout */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.02);
+}
+
+/* Typography Cluster */
+.review-box-text {
+    max-width: 520px; /* Text reading width control */
+}
+
+.review-box-text h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px; /* Bigger prominent heading */
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.3px;
+}
+
+.review-box-text p {
+    font-family: 'dmsansr', sans-serif;
+    font-size: 14.5px;
+    color: #cbd5e1;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Elite Glass / Color Hybrid Call-To-Action Button */
+.review-box-btn {
+    background: #3ECA80;
+    color: #121212;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 32px; /* Wider button footprint for luxury symmetry */
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 6px 20px rgba(62, 202, 128, 0.15);
+}
+
+.review-box-btn:hover {
+    opacity: 0.95;
+    transform: translateY(-2px); /* Smooth floating lift */
+    box-shadow: 0 8px 24px rgba(62, 202, 128, 0.3);
+}
+
+/* Mobile responsive override logic scaling down height gracefully */
+@media (max-width: 600px) {
+    .center-review-box {
+        width: 90%;
+        min-height: auto;
+        padding: 30px 20px;
+    }
+    .review-box-text h4 { font-size: 19px; }
+    .review-box-text p { font-size: 13.5px; }
+    .review-box-btn { width: 100%; }
+}
+
+
+/* --- FEEDBACK MODAL OVERLAY --- */
+.feedback-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none; /* JS ke zariye flex hoga */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeInModal 0.3s ease forwards;
+   
+}
+
+/* MODAL CONTAINER (GLASSMORPHIC) */
+.feedback-modal-content {
+    background: rgba(25, 25, 25, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    width: 90%;
+    max-width: 480px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #ffffff;
+}
+
+.feedback-header h3 { font-size: 20px; color: #ffffff; margin-bottom: 4px; font-weight: 600;}
+.feedback-header p { font-size: 13px; color: #cbd5e1; margin-bottom: 20px; }
+
+/* INPUTS & FIELDS */
+.form-group { margin-bottom: 16px; display: flex; flex-direction: column; }
+.form-group label { font-size: 13px; font-weight: 500; margin-bottom: 6px; color: #e2e8f0; font-family: 'dmsansr';}
+
+.form-group input[type="text"], .form-group textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s ease;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: #3ECA80; }
+
+/* RATINGS STEP DOWN INPUTS */
+.rating-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.rating-item { display: flex; flex-direction: column; }
+.rating-item label { font-size: 11px; margin-bottom: 4px; color: #cbd5e1; text-align: center;}
+.rating-item input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #3ECA80; text-align: center; font-weight: 600;
+    border-radius: 6px; padding: 6px; font-size: 14px; outline: none;
+}
+
+/* RADIO TOGGLES FOR LAG */
+.radio-wrapper { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.radio-label { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; color: #cbd5e1;}
+.radio-label input { accent-color: #3ECA80; }
+
+/* BUTTONS */
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.fb-btn { padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; transition: all 0.2s ease; }
+.btn-cancel { background: rgba(255,255,255,0.08); color: #ffffff; }
+.btn-cancel:hover { background: rgba(255,255,255,0.15); }
+.btn-submit { background: #3ECA80; color: #121212; font-weight: 600; }
+.btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* TRIGGER BUTTON FLOATING STYLE */
+.feedback-trigger-btn {
+    position: fixed; bottom: 20px; right: 20px;
+    background: rgba(32, 32, 32, 0.8);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    color: #ffffff; padding: 10px 16px; border-radius: 30px;
+    font-size: 13px; font-weight: 600; cursor: pointer; z-index: 999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.2s ease;
+}
+.feedback-trigger-btn:hover { border-color: #3ECA80; transform: scale(1.03); }
+
+@keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+
+
+
+
+/* Responsive main page */
+
+/* responsive  max-width  730px */
+
+@media (max-width: 730px){
+
+    #navbar{
+        padding: 0px 6px 0px 23px;
+    }
+
+    .logo{
+        justify-content: flex-start;
+    }
+    .logo a{
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .logo h2{
+        font-size: 18px;
+    }
+
+    .logo svg{
+        width: 37px;
+        height: 37px;
+    }
+
+    .icons{
+        margin-right: 8px;
+    }
+
+    .heading{
+        font-size: 4.3vw;
+        width: 84vw;
+    }
+
+    .chat-sec{
+        width: 73%;
+    }
+
+    .prompts-sec h4{
+        font-size: 24px;
+        margin-left: 6vw;
+    }
+
+    .swiper {
+        width: 90%;
+    }
+
+     .swiper-slide {
+        width: 80px;
+     }
+     .about h4{
+        font-size: 37px;
+     }
+     .animation-container{
+        padding: 18px 18px;
+        min-width: fit-content;
+        display: flex;
+        justify-content: center;
+     }
+     .reveal-text {
+        font-size: 4.8vw;
+     }
+     
+     /* edit chat page */
+     .welcome-heading{
+        font-size: 7.7vw;
+        
+     }
+
+     .chat_input{
+        width: 80%;
+     }
+
+     .chats-div{
+        width: 95%;
+        padding: 10px;
+     }
+
+     .user-message{
+        margin: 8px 2px 8px 5px;
+        max-width: 240px;
+     }
+
+     .ai-message{
+        max-width: 95%;
+        margin: 2px;
+        margin-top:18px;
+        padding: 5px 5px 12px 7px;
+     }
+
+     
+
+
+
+}
+
+
+@media (max-width: 540px){
+ .name-box{
+        width: 85%;
+     }
+
+     .name-box p {
+        font-size: 23px;
+     }
+
+     .chat-sec button{
+        height: 43px;
+     }
+
+     .chat_input{
+        width: 85%;
+     }
+
+     .chats-div{
+        max-height: calc(100vh - 200px);
+     }
 }
