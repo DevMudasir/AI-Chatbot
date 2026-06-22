@@ -8,6 +8,7 @@ html {
   scroll-behavior: smooth; 
 }
 
+
 @font-face {
     font-family: 'inter';
     src: url(./fonts/Inter_18pt-Bold.ttf);
@@ -427,6 +428,11 @@ form .inputs{
      transform: translateY(-2px);
 }
 
+.chat-sec svg{
+    width: 40px;
+    height: 40px;
+}
+
 
 .prompts-sec{
     width: 100%;
@@ -480,8 +486,7 @@ form .inputs{
 .box-text p{
     width: 85%;
     font-size: 26px;
-    font-weight: bold;
-    font-family: 'dmsansr';
+    font-family: 'poppins';
 }
 .swiper-slide button{
     width: 119px;
@@ -601,13 +606,44 @@ form .inputs{
 }
 
 
-.chat-section{
-    height: calc(100vh - 59px);
+/* --- SURGICAL VIEWPORT LOCK FIX --- */
+.chat-section {
+    height: calc(100dvh - 59px); /* vh ko dvh kiya taake keyboard khulne par size freeze rahe */
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     overflow: hidden;
+}
+
+/* Chats Container Dimension Control */
+.chats-div {
+    width: 85%;
+    max-width: 880px;
+    min-width: 320px;
+    position: fixed;
+    left: 50%;
+    top: 10%;
+    flex: 1;
+    transform: translateX(-50%);
+    
+    /* Dynamic calculation taake keyboard space ko block na kare */
+    max-height: calc(100dvh - 200px); 
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 550;
+    padding: 24px;
+    scrollbar-width: none;
+    border-radius: 28px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    scroll-behavior: smooth;
+
+    mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
 }
 
 .chat-hero{
@@ -664,7 +700,7 @@ form .inputs{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 2px 9px 2px 16px;
+    padding: 2px 9px 2px 9px;
     box-sizing: border-box;
     z-index: 100;
     gap: 8px;
@@ -678,7 +714,11 @@ form .inputs{
     font-size: 14px;
     outline: none;
     border-radius: 32px;
+    flex-shrink: 0;
+    margin: 2px 2px 10px 2px;
     transition: border 0.2s ease;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease;
+    scroll-margin-bottom: 14px !important; 
 }
 
 .chat_input textarea{
@@ -697,7 +737,7 @@ form .inputs{
     display: flex;
     align-items: center;
     font-size: 16px;
-    padding: 14px 6px 2px 10px;
+    padding: 8px 6px 2px 17px;
     line-height: 1.4;
     box-sizing: border-box;
     scrollbar-width: none;
@@ -705,7 +745,6 @@ form .inputs{
     /* grows upward from bottom, like GitHub Copilot */
     margin-top: auto;
     font-family: 'googlesans';
-    font-weight: 500;
     
 }
 .chat_input textarea::placeholder{
@@ -761,45 +800,17 @@ form .inputs{
 }
 
 .chat_input button:disabled {
-    opacity: 0.6;
+    opacity: 0.6;   
     pointer-events: none;
+}
+
+.chat_input svg{
+    width: 38px;
+    height: 38px;
 }
 
 .chat_input svg:hover{
     cursor: pointer;
-}
-
-/* the chats container  where my and ai chats are displayed in chat */
-.chats-div{
-    width: 85%;
-    max-width: 880px;
-    min-width: 320px;
-    position: fixed;
-    left: 50%;
-    top: 10%;
-   transform: translateX(-50%);
-    max-height: calc(100vh - 170px);
-    display: flex;
-    justify-content: flex-start;
-    flex-direction: column;
-    overflow-x: hidden;
-    overflow-y: auto;
-    z-index: 550;
-    padding: 24px;
-    scrollbar-width: none;
-    border-radius: 28px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    mask-image: 
-        radial-gradient(circle 35px at top left, transparent 0%, black 100%),
-        radial-gradient(circle 35px at top right, transparent 0%, black 100%),
-        radial-gradient(circle 35px at bottom left, transparent 0%, black 100%),
-        radial-gradient(circle 35px at bottom right, transparent 0%, black 100%);
-    -webkit-mask-image: 
-        radial-gradient(circle 35px at top left, transparent 0%, black 100%),
-        radial-gradient(circle 35px at top right, transparent 0%, black 100%),
-        radial-gradient(circle 35px at bottom left, transparent 0%, black 100%),
-        radial-gradient(circle 35px at bottom right, transparent 0%, black 100%);
 }
 
 .user-message{
@@ -1222,7 +1233,6 @@ form .inputs{
 /* responsive  max-width  730px */
 
 @media (max-width: 730px){
-
     #navbar{
         padding: 0px 6px 0px 23px;
     }
@@ -1309,14 +1319,28 @@ form .inputs{
         padding: 5px 5px 12px 7px;
      }
 
-     
-
-
+    .chat_input button:hover::before{
+        display: none;
+    }
 
 }
 
 
 @media (max-width: 540px){
+
+    .heading{
+        font-size: 4.6vw;
+        width: 84vw;
+    }
+    .chat_input svg{
+    width: 35px;
+    height: 35px;
+    }
+
+    .reveal-text {
+        font-size: 6vw;
+     }
+
  .name-box{
         width: 85%;
      }
@@ -1333,7 +1357,29 @@ form .inputs{
         width: 85%;
      }
 
-     .chats-div{
-        max-height: calc(100vh - 200px);
+}
+
+@media (max-width: 420px){
+    .heading{
+        font-size: 4.9vw;
+        width: 90vw;
+    }
+
+    .reveal-text {
+        font-size: 5.8vw;
      }
+
+     .box-text p{
+        font-size: 23px;
+     }
+
+     .chat-sec button{
+        height: 40px;
+     }
+
+     
+.chat-sec svg{
+    width: 37px;
+    height: 37px;
+}
 }

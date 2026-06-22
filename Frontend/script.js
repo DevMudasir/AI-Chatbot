@@ -3,13 +3,14 @@ const chatdiv = document.querySelector(".chat_input")
 const chatbtn = document.querySelector(".chat_input button")
 const chatsection = document.querySelector(".chats-div")
 const heading = document.querySelector(".welcome-heading")
-
 const maxHeight = 200
+
+
 
 // textarea resize helper (outer scope so click handler can call it)
 function resizeChatTextarea() {
   if (!chatinput) return
-  chatinput.style.height = 'auto'
+  chatinput.style.height = '35px'
   const requiredHeight = chatinput.scrollHeight
   if (requiredHeight > maxHeight) {
     chatinput.style.height = `${maxHeight}px`
@@ -19,6 +20,7 @@ function resizeChatTextarea() {
     chatinput.style.overflowY = 'hidden'
   }
 }
+
 
 // start with send button disabled
 if (chatbtn) {
@@ -32,31 +34,45 @@ if (chatinput) {
   resizeChatTextarea()
 }
 
-// 🔥 POINTER EVENTS FIX IN INPUT LISTENER 🔥
 if (chatinput && chatbtn) {
+  
+  // 1. 📱/💻 INPUT EVENT: Button active karne aur mobile par height barhane ke liye
   chatinput.addEventListener('input', (e) => {
     const raw = e.target.value || '';
     const trimmed = raw.trim();
     const hasText = trimmed.length > 0;
+    
+    // Button States Control
     if (hasText) {
       chatbtn.disabled = false;
       chatbtn.style.opacity = "1";
-      chatbtn.style.pointerEvents = "auto"; // Active pointer events
+      chatbtn.style.pointerEvents = "auto";
     } else {
       chatbtn.disabled = true;
       chatbtn.style.opacity = "0.6";
-      chatbtn.style.pointerEvents = "none"; // Disable pointer events
+      chatbtn.style.pointerEvents = "none";
+    }
+
+    // Mobile specific auto-resize helper
+    if (window.innerWidth <= 730) {
+      if (typeof resizeChatTextarea === 'function') {
+        resizeChatTextarea();
+      }
     }
   });
 
-  // 🔥 ENTER KEY HANDLER 🔥
+  // 2. ⌨️ KEYDOWN EVENT: Sirf PC par Enter se submit ho, mobile par block rahe
   chatinput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault(); // Prevent new line
-      const raw = chatinput.value || '';
-      const promptText = raw.trim();
-      if (promptText) {
-        sendingprompt(promptText);
+    if (e.key === 'Enter') {
+      if (window.innerWidth > 730) {
+        if (!e.shiftKey) {
+          e.preventDefault(); // Default new line roko
+          const raw = chatinput.value || '';
+          const promptText = raw.trim();
+          if (promptText) {
+            chatbtn.click(); 
+          }
+        }
       }
     }
   });
@@ -252,6 +268,16 @@ if (savebtn) {
 
 if (chatbtn) {
   chatbtn.addEventListener('click', () =>{
+    // 🔥 FORCED KEYBOARD CLOSE FOR MOBILE ON SUBMIT 🔥
+    if (chatinput) {
+      chatinput.blur(); 
+      chatinput.disabled = true;
+      
+      setTimeout(() => {
+        chatinput.disabled = false;   
+      }, 10);
+    }
+
     const raw = chatinput ? chatinput.value : '';
     const promptText = raw.trim();
     if (!promptText) {
