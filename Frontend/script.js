@@ -112,7 +112,7 @@ async function sendingprompt(message){
   chatbtn.style.pointerEvents = "none";
   chatinput.focus();
 
-  const response = await fetch('http://localhost:3000/chat', {
+  const response = await fetch('https://ai-chatbot-production-c376.up.railway.app/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message }) 
@@ -268,7 +268,6 @@ if (savebtn) {
 
 if (chatbtn) {
   chatbtn.addEventListener('click', () =>{
-    // 🔥 FORCED KEYBOARD CLOSE FOR MOBILE ON SUBMIT 🔥
     if (chatinput) {
       chatinput.blur(); 
       chatinput.disabled = true;
