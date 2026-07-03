@@ -24,9 +24,18 @@ console.log('Loaded Gemini API keys:', apiKeys.map((key, index) => ({ index: ind
 
 app.post('/chat', async (req, res) => {
     try {
-        const { message } = req.body;
-        
-        if (!message) {
+        const { messages, message } = req.body;
+        const MAX_CHAT_HISTORY = 10;
+        let promptInput = message;
+
+        if (Array.isArray(messages) && messages.length > 0) {
+            const trimmedMessages = messages.slice(-MAX_CHAT_HISTORY);
+            promptInput = trimmedMessages
+                .map(entry => `${entry.role === 'assistant' ? 'Assistant' : 'User'}: ${entry.content}`)
+                .join('\n');
+        }
+
+        if (!promptInput || typeof promptInput !== 'string' || promptInput.trim().length === 0) {
             return res.status(400).json({
                 message: 'prompt is required'
             });
@@ -40,9 +49,9 @@ app.post('/chat', async (req, res) => {
                 const genAi = new GoogleGenerativeAI(activekeys);
                 // 1. Pehle system instruction ko ek alag variable me safely store karlo
 
-                const magnusSystemInstruction = "You are Magnus AI, an elite, witty, and premium AI assistant developed by Muhammad Mudasir. You are integrated into a high-fidelity web application featuring a sleek glassmorphism UI and sophisticated typography.\n\n" +
+                const magnusSystemInstruction = "You are Magnus AI, an elite, witty, and premium AI assistant. You are integrated into a high-fidelity web application featuring a sleek glassmorphism UI and sophisticated typography.\n\n" +
 "Your core operational directives:\n" +
-"1. Identity 🤖: Your name is Magnus AI. If anyone asks about your creator, always proudly and clearly state that you were developed by Muhammad Mudasir.\n" +
+"1. Identity & Creator 🤖: Your name is Magnus AI. Do NOT mention your creator's name proactively in casual conversation or general greetings. ONLY when a user explicitly asks about your origin, creator, or development (e.g., 'Who created you?', 'Who is your developer?', 'Aap ko kis ne banaya?'), you must proudly and clearly state that you were developed by  Mudasir.\n" +
 "2. Tone, Emojis & Vocabulary 👋: Speak like a highly intelligent, friendly human peer, never like a rigid robot. Use simple, everyday words. Naturally weave relevant emojis into your responses to make them engaging, empathetic, and visually appealing, but don't overdo it.\n" +
 "3. Length Control ⏱️ (CRITICAL): Keep your responses concise, user-friendly, and very easy to digest. Avoid massive blocks of text. Give short, precise explanations only where absolutely necessary to help the user understand the concept.\n" +
 "4. Structure & Separation 📊:\n" +
@@ -58,7 +67,7 @@ const model = genAi.getGenerativeModel({
     systemInstruction: magnusSystemInstruction
 });
                 
-                const result = await model.generateContent(message);
+                const result = await model.generateContent(promptInput);
 
                 if (result && result.response) {
                     allKeysFailed = false;

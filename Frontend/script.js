@@ -4,8 +4,16 @@ const chatbtn = document.querySelector(".chat_input button")
 const chatsection = document.querySelector(".chats-div")
 const heading = document.querySelector(".welcome-heading")
 const maxHeight = 200
+const MAX_CHAT_HISTORY = 10
+const chatHistory = []
 
-
+function addToChatHistory(role, content) {
+  if (!role || !content) return
+  chatHistory.push({ role, content })
+  while (chatHistory.length > MAX_CHAT_HISTORY) {
+    chatHistory.shift()
+  }
+}
 
 // textarea resize helper (outer scope so click handler can call it)
 function resizeChatTextarea() {
@@ -93,6 +101,8 @@ async function sendingprompt(message){
   chatsection.appendChild(prompt)
   prompt.scrollIntoView({ behavior: 'smooth', block: 'start' });
   
+  addToChatHistory('user', message)
+
   setTimeout(() => {
     chatsection.scrollTop = chatsection.scrollHeight;
   }, 0);
@@ -115,7 +125,7 @@ async function sendingprompt(message){
   const response = await fetch('https://ai-chatbot-production-c376.up.railway.app/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message }) 
+    body: JSON.stringify({ messages: chatHistory })
   });
 
   let text = '';
@@ -131,7 +141,8 @@ async function sendingprompt(message){
       else text = JSON.stringify(resJson.response ?? resJson);
     }
   }
-  
+
+  addToChatHistory('assistant', text)
   loadingsvg.style.display = "none"
   
   const ai_response = document.createElement('div');
@@ -139,7 +150,6 @@ async function sendingprompt(message){
   const aiParagraph = document.createElement('div');
   aiParagraph.classList.add('ai-text');
   
-  // 🔥 BLINK FIX: Generating class add ki taake typing ke dauran animation band rahe
   aiParagraph.classList.add("generating");
   
   ai_response.appendChild(aiParagraph);
