@@ -51,7 +51,7 @@ html {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 999;
+    z-index: 1011;
 }
 
 .logo{
@@ -167,7 +167,7 @@ html {
     display: none; /* Display control handled by JS */
     justify-content: center;
     align-items: center;
-    z-index: 10000;
+    z-index: 1000;
 }
 
 /* THE POPUP BOX CONTAINER */
@@ -629,7 +629,7 @@ form .inputs{
     
     /* Dynamic calculation taake keyboard space ko block na kare */
     max-height: calc(100dvh - 200px); 
-    display: flex;
+    display: none;
     justify-content: flex-start;
     flex-direction: column;
     overflow-x: hidden;
@@ -815,9 +815,9 @@ form .inputs{
 
 .user-message{
     min-height: 45px;
-    max-height: 240px;
+    max-height: 280px;
     min-width: 45px;
-    max-width: 330px;
+    max-width: 440px;
     padding: 19px 11px 19px 17px;
     max-height: 180px;
     overflow-y: auto;
