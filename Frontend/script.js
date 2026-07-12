@@ -44,7 +44,6 @@ if (chatinput) {
 
 if (chatinput && chatbtn) {
   
-  // 1. 📱/💻 INPUT EVENT: Button active karne aur mobile par height barhane ke liye
   chatinput.addEventListener('input', (e) => {
     const raw = e.target.value || '';
     const trimmed = raw.trim();
@@ -69,7 +68,7 @@ if (chatinput && chatbtn) {
     }
   });
 
-  // 2. ⌨️ KEYDOWN EVENT: Sirf PC par Enter se submit ho, mobile par block rahe
+
   chatinput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       if (window.innerWidth > 730) {
@@ -87,8 +86,6 @@ if (chatinput && chatbtn) {
 }
 
 
-
-// === 2. TUMHARA UPDATED FUNCTION CHUNK ===
 async function sendingprompt(message){
   if (!message) return;
   chatdiv.classList.add("bottominput") 
@@ -122,7 +119,7 @@ async function sendingprompt(message){
   chatbtn.style.pointerEvents = "none";
   chatinput.focus();
 
-  const response = await fetch('https://ai-chatbot-production-c376.up.railway.app/chat', {
+  const response = await fetch('https://ai-chatbot-production-cb87.up.railway.app/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ messages: chatHistory })
@@ -343,7 +340,7 @@ if (reviewForm) {
         body: JSON.stringify(feedbackPayload)
       });
 
-      alert("Review successfully shared with Muhammad Mudasir! Thank you. 🔥");
+      alert("Thanks for your Review.");
       reviewForm.reset();
       toggleFeedbackModal(false); // Close popup window safely
 
