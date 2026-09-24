@@ -119,7 +119,7 @@ async function sendingprompt(message){
   chatbtn.style.pointerEvents = "none";
   chatinput.focus();
 
-  const response = await fetch('https://ai-chatbot-production-cb87.up.railway.app/chat', {
+  const response = await fetch('https://ai-chatbot-production-3de2.up.railway.app/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ messages: chatHistory })
